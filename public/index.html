@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="page_title">StackOverflow Clone - Knowledge Sharing Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>StackClone</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link active" data-i18n="home">Home</a>
+                <a href="/public-space" class="nav-link" data-i18n="public_space">Public Space</a>
+                <a href="/subscription-page" class="nav-link" data-i18n="subscription">Subscription</a>
+                <a href="/profile" class="nav-link" data-i18n="profile">Profile</a>
+                <div class="nav-auth">
+                    <button id="loginBtn" class="btn btn-outline" data-i18n="login">Login</button>
+                    <button id="registerBtn" class="btn btn-primary" data-i18n="register">Register</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title" data-i18n="welcome">Welcome to StackClone</h1>
+                <p class="hero-subtitle" data-i18n="community_driven">A community-driven knowledge sharing platform</p>
+                <div class="hero-actions">
+                    <button class="btn btn-large btn-primary" onclick="showAuthModal('register')" data-i18n="join_community">
+                        Join Community
+                    </button>
+                    <button class="btn btn-large btn-outline" onclick="showAuthModal('login')" data-i18n="sign_in">
+                        Sign In
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="container">
+                <h2 class="section-title" data-i18n="platform_features">Platform Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">📝</div>
+                        <h3 data-i18n="public_posts">Public Posts</h3>
+                        <p data-i18n="share_thoughts">Share your thoughts, images, and videos with the community</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3 data-i18n="secure_authentication">Secure Authentication</h3>
+                        <p data-i18n="multi_factor_auth">Multi-factor authentication with OTP verification</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💎</div>
+                        <h3 data-i18n="flexible_subscriptions">Flexible Subscriptions</h3>
+                        <p data-i18n="multiple_plans">Choose from multiple plans based on your needs</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🌐</div>
+                        <h3 data-i18n="multi_language">Multi-language</h3>
+                        <p data-i18n="six_languages">Support for 6 different languages</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="how-it-works-section">
+            <div class="container">
+                <h2 class="section-title" data-i18n="how_it_works">How It Works</h2>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h3 data-i18n="create_account_step">Create Account</h3>
+                        <p data-i18n="create_account_desc">Sign up with your email and verify your account</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h3 data-i18n="connect_friends_step">Connect with Friends</h3>
+                        <p data-i18n="connect_friends_desc">Build your network to unlock posting capabilities</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h3 data-i18n="start_posting_step">Start Posting</h3>
+                        <p data-i18n="start_posting_desc">Share content, ask questions, and engage with community</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <h3 data-i18n="upgrade_step">Upgrade Subscription</h3>
+                        <p data-i18n="upgrade_desc">Get more features with our flexible subscription plans</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <select id="languageSelect" onchange="handleLanguageChange(this.value)">
+            <option value="english">English</option>
+            <option value="spanish">Español</option>
+            <option value="hindi">हिन्दी</option>
+            <option value="portuguese">Português</option>
+            <option value="chinese">中文</option>
+            <option value="french">Français</option>
+        </select>
+    </div>
+
+    <!-- Auth Modals -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAuthModal()">&times;</span>
+            <div id="loginForm" class="auth-form">
+                <h3 data-i18n="sign_in">Sign In</h3>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label data-i18n="email">Email</label>
+                        <input type="email" id="loginEmail" data-i18n="enter_email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="password">Password</label>
+                        <input type="password" id="loginPassword" data-i18n="enter_password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full" data-i18n="sign_in">Sign In</button>
+                </form>
+                <p class="auth-switch">
+                    <span data-i18n="no_account">Don't have an account?</span> 
+                    <a href="#" onclick="showAuthModal('register')" data-i18n="register_here">Register here</a>
+                </p>
+                <p class="auth-switch">
+                    <a href="#" onclick="showForgotPasswordModal()" data-i18n="forgot_password">Forgot Password?</a>
+                </p>
+            </div>
+
+            <div id="registerForm" class="auth-form" style="display: none;">
+                <h3 data-i18n="create_account">Create Account</h3>
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label data-i18n="username">Username</label>
+                        <input type="text" id="registerUsername" data-i18n="enter_username" placeholder="Enter your username" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="email">Email</label>
+                        <input type="email" id="registerEmail" data-i18n="enter_email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="phone_number">Phone Number</label>
+                        <input type="tel" id="registerPhone" data-i18n="enter_phone" placeholder="Enter your phone number (optional)">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="password">Password</label>
+                        <input type="password" id="registerPassword" data-i18n="enter_password" placeholder="Enter your password" required>
+                    </div>
+                    <div>
+                        <div class="form-group">
+    <label data-i18n="confirm_password">Confirm Password</label>
+    <input type="password" id="registerConfirmPassword" data-i18n="confirm_password_placeholder" placeholder="Confirm your password" required>
+</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full" data-i18n="create_account">Create Account</button>
+                </form>
+                <p class="auth-switch">
+                    <span data-i18n="have_account">Already have an account?</span> 
+                    <a href="#" onclick="showAuthModal('login')" data-i18n="sign_in_here">Sign in here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotPasswordModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeForgotPasswordModal()">&times;</span>
+            <h3 data-i18n="reset_password">Reset Password</h3>
+            <form onsubmit="handleForgotPassword(event)">
+                <div class="form-group">
+                    <label data-i18n="email_address">Email Address</label>
+                    <input type="email" id="forgotPasswordEmail" data-i18n="enter_email_reset" placeholder="Enter your email address" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" data-i18n="send_reset_link">Send Reset Link</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- OTP Verification Modal -->
+    <div id="otpModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeOTPModal()">&times;</span>
+            <h3 data-i18n="verify_identity">Verify Identity</h3>
+            <p id="otpMessage" data-i18n="otp_default_message">Please enter the OTP sent to your registered email/mobile</p>
+            <form onsubmit="verifyOTP(event)">
+                <div class="form-group">
+                    <label data-i18n="otp_code">OTP Code</label>
+                    <input type="text" id="otpCode" maxlength="6" data-i18n="enter_otp" placeholder="Enter OTP code" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" data-i18n="verify">Verify</button>
+            </form>
+            <p class="resend-otp">
+                <span data-i18n="no_otp_received">Didn't receive OTP?</span> 
+                <a href="#" onclick="resendOTP()" data-i18n="resend">Resend</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-i18n="about_us">About Us</h3>
+                    <p data-i18n="about_description">StackClone is a modern knowledge sharing platform built for communities to connect, learn, and grow together.</p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-i18n="quick_links">Quick Links</h3>
+                    <ul>
+                        <li><a href="/" data-i18n="home">Home</a></li>
+                        <li><a href="/public-space" data-i18n="public_space">Public Space</a></li>
+                        <li><a href="/subscription-page" data-i18n="subscription">Subscription</a></li>
+                        <li><a href="/profile" data-i18n="profile">Profile</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 data-i18n="contact">Contact</h3>
+                    <ul>
+                        <li data-i18n="support_email">support@stackclone.com</li>
+                        <li data-i18n="help_center">Help Center</li>
+                        <li data-i18n="community_forum">Community Forum</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-i18n="copyright">&copy; 2024 StackClone. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
